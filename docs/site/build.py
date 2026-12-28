@@ -37,6 +37,18 @@ UNLISTED = {
     "live-subtitles.html": ("live-subtitles.html", "en", None),
 }
 
+# The landing page is written here rather than in a source file, so it carries
+# its own copy of the two lines every listed page ends with. Keep the wording
+# identical to the footers in the English sources.
+NOT_A_MEDICAL_DEVICE = (
+    "HearAble is not a medical device. The subtitles come from automatic "
+    "speech recognition and can be wrong."
+)
+EMPLOYER_NOTICE = (
+    "I work at STMicroelectronics; this project is not part of that work, "
+    "and ST does not sponsor or endorse it. Opinions are my own."
+)
+
 BAR_STYLE = """<style>
 .site-bar{background:#141d2b;color:#e7edf3;font:500 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;
   padding-block:8px;padding-inline:16px;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
@@ -101,6 +113,10 @@ def landing() -> str:
 {items}
 </section>
 <p class="repo">Source code, deployment and handover notes: <a href="{REPO}">{REPO.replace('https://', '')}</a></p>
+<footer>
+  <p>{NOT_A_MEDICAL_DEVICE}</p>
+  <p>{EMPLOYER_NOTICE}</p>
+</footer>
 </main>"""
     extra = """<style>
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;padding-block:40px 0}

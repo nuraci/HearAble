@@ -79,3 +79,6 @@ out to do.
 ---
 
 *By Nunzio Raciti, with Claude (Opus) as development assistant.*
+
+*I work at STMicroelectronics; this project is not part of that work, and ST
+does not sponsor or endorse it. Opinions are my own.*
