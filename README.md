@@ -158,8 +158,8 @@ model in `models/`, and they run.
 
 ## What this repository does not contain
 
-* **The model** — 707 MB and not ours to redistribute. `models/README.md` has
-  the size and checksum to verify against.
+* **The model** — 707 MB and not ours to redistribute. `models/README.md` says
+  where to download it, with the size and checksum to verify against.
 * **The ASR runtime** — `upstream/NeMo-Speech.cpp` is a build directory.
   `scripts/build_cpu.sh` fetches and builds it at the revision every
   measurement here was taken with. Verified from a clean clone on 29 September
@@ -169,6 +169,37 @@ model in `models/`, and they run.
   the reports that cite it. The figures quoted here come from it; the archive
   itself stayed with the working copy it was produced in.
 * **Any address or MAC of the installation it was built for.**
+
+---
+
+## Licence
+
+**This repository** is released under the MIT licence: see [`LICENSE`](LICENSE).
+That covers everything in the tree, the Enigma2 plugin in `plugin/` included.
+
+**The ASR runtime** is not in the repository. `scripts/build_cpu.sh` fetches and
+builds it, and each part keeps its own licence. These were read at the revisions
+the script pins:
+
+| Fetched by the script | Revision | Licence |
+|---|---|---|
+| [NeMo-Speech.cpp](https://github.com/NVIDIA/NeMo-Speech.cpp) | `4f96762` | [Apache-2.0](https://github.com/NVIDIA/NeMo-Speech.cpp/blob/4f9676226f667d14608487df744f375db87127f8/LICENSE). The code it incorporates is listed in its [`THIRD_PARTY_NOTICES.md`](https://github.com/NVIDIA/NeMo-Speech.cpp/blob/4f9676226f667d14608487df744f375db87127f8/THIRD_PARTY_NOTICES.md) |
+| [ggml](https://github.com/ggml-org/ggml), a submodule of NeMo-Speech.cpp | `c03b4e2` | [MIT](https://github.com/ggml-org/ggml/blob/c03b4e2bcece5134827881af90242086daf75be5/LICENSE) |
+| [sentencepiece](https://github.com/google/sentencepiece) | `17d7580` | [Apache-2.0](https://github.com/google/sentencepiece/blob/17d7580d6407802f85855d2cc9190634e2c95624/LICENSE). The code it bundles keeps its own licences under [`third_party/`](https://github.com/google/sentencepiece/tree/17d7580d6407802f85855d2cc9190634e2c95624/third_party) |
+
+**The model** is not in the repository either. It is the `q8_0` GGUF that NVIDIA
+publishes in its own Hugging Face repository: this project did not convert it
+and does not host a copy.
+
+Download it from NVIDIA's own repository on Hugging Face: [model card](https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b) · [the exact file, at revision `1c8deae`](https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b/blob/1c8deaecc64b91f034d73e08dd8b64625eb3395d/nemotron-3.5-asr-streaming-0.6b.q8_0.gguf) · [direct download, 707 MB](https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b/resolve/1c8deaecc64b91f034d73e08dd8b64625eb3395d/nemotron-3.5-asr-streaming-0.6b.q8_0.gguf).
+
+The revision in those links matters. It is the file whose size and sha256 are in
+[`models/README.md`](models/README.md). The file of the same name on that
+repository's `main` branch is a later conversion by NVIDIA, dated 10 September
+2026 — 742090464 bytes instead of 741548352 — and nothing here was measured
+with it.
+
+Use of the model is governed by the licence on its model card.
 
 ---
 
@@ -221,4 +252,10 @@ reaches the screen when the model punctuates it, and sentences it does not
 punctuate still wait for the next one. The subtitle lag is about a second and
 most of that is deliberate — see *Where the second goes*.
 
+HearAble is not a medical device. The subtitles come from automatic speech
+recognition and can be wrong.
+
 By Nunzio Raciti, with Claude (Opus) as development assistant.
+
+I work at STMicroelectronics; this project is not part of that work, and ST
+does not sponsor or endorse it. Opinions are my own.
